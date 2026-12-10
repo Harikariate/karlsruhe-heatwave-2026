@@ -1,0 +1,11 @@
+{
+  "label": "heatwave",
+  "sensor": "LC08",
+  "path_row": "195026",
+  "date": "2026-06-25",
+  "clear_pixel_share": 1.0,
+  "lst_mean_c": 42.68,
+  "lst_p05_c": 35.35,
+  "lst_p95_c": 50.03,
+  "lst_max_c": 64.16
+}
