@@ -1,0 +1,9 @@
+name: karlsruhe-heat
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - rasterio
+  - geopandas
+  - numpy
+  - pandas
+  - matplotlib
