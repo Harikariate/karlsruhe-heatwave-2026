@@ -1,0 +1,12 @@
+# large data (download again with data/README.md)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.tif
+*.aux.xml
+# QGIS temp files
+*.qgz~
+*.qgs~
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
