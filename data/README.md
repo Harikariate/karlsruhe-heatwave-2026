@@ -2,7 +2,10 @@
 
 Large files (Landsat scenes, rasters) are **not** stored in git (see `.gitignore`). Anyone can download them again with these steps.
 
-## 1. Landsat scenes (USGS EarthExplorer)
+## 1. Landsat scenes
+
+**Used in this project:** `LC08_L2SP_195026_20260625_02_T1` (heatwave) and `LC09_L2SP_195026_20240729_02_T1` (reference). They were clipped to Karlsruhe (8.26–8.56 °E, 48.93–49.11 °N, UTM 32N) with the Microsoft Planetary Computer data API, `.../api/data/v1/item/crop/{bbox}.tif?collection=landsat-c2-l2&item=<scene id>&assets=<lwir11|red|nir08|qa_pixel>&dst_crs=epsg:32632`, and saved as `<scene id>_ST_B10.TIF`, `_SR_B4.TIF`, `_SR_B5.TIF` and `_QA_PIXEL.TIF`. Alternatively, download the full scenes from USGS EarthExplorer:
+
 
 1. Create a free account at <https://earthexplorer.usgs.gov>.
 2. **Search Criteria**: set the area to Karlsruhe (search "Karlsruhe" or draw a box around the city).
@@ -36,7 +39,14 @@ Install the **QuickOSM** plugin → key `boundary`, value `administrative` → "
 
 In both cases, open the attribute table to see which column holds the district name and pass it to `02_district_stats.py --name-column ...`.
 
-## 3. Map context (optional, QGIS)
+## 3. Air temperature: DWD HOSTRADA (for `05_hostrada_air_temp.py`)
+
+1. Open <https://opendata.dwd.de/climate_environment/CDC/grids_germany/hourly/hostrada/air_temperature_mean/>.
+2. Download the monthly NetCDF files for the months of both Landsat dates (June 2026 and July 2024). Each file covers all of Germany for every hour, so it is large; the script cuts out Karlsruhe first.
+3. Put them in `data/raw/hostrada/` (any file names ending in `.nc`).
+4. Read the dataset description PDF in the same folder to confirm the variable name and grid; the script auto-detects both, and `--var` / `--grid-crs` override them.
+
+## 4. Map context (optional, QGIS)
 
 - Basemap: XYZ Tiles → OpenStreetMap, or CartoDB Positron for a calmer background (add the URL in XYZ Tiles).
 - Parks, forest and water: QuickOSM with `leisure=park`, `landuse=forest`, `natural=water`.
