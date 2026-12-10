@@ -5,7 +5,7 @@ Usage (from the repo root, after 02_district_stats.py):
 
 Writes to figures/:
     04_district_ranking.png       districts ranked by mean LST during the heatwave
-    05_green_vs_heat.png          district green share vs mean LST, with linear fit
+    05_green_vs_heat.png          district tree-cover share vs mean LST, with linear fit
     06_lst_distribution.png       LST histograms, heatwave vs reference day
     results/green_vs_heat_fit.txt slope, intercept and R^2 of the fit
 """
@@ -47,7 +47,7 @@ def main() -> None:
     ax.set_title("Karlsruhe districts ranked by surface heat")
     ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2)
     fig.tight_layout()
-    fig.savefig(out / "04_district_ranking.png")
+    fig.savefig(out / "04_district_ranking.png", bbox_inches="tight")
     plt.close(fig)
 
     # 2. Green share vs heat
@@ -63,11 +63,11 @@ def main() -> None:
     for _, row in stats.loc[ok].nlargest(3, f"lst_mean_{args.heat}").iterrows():
         ax.annotate(row["district"], (row[f"green_share_{args.heat}"] * 100, row[f"lst_mean_{args.heat}"]),
                     xytext=(4, 4), textcoords="offset points", fontsize=8)
-    ax.set_xlabel("Green cover (% of pixels with NDVI > 0.4)")
+    ax.set_xlabel("Dense vegetation / tree cover (% of pixels with NDVI > 0.7)")
     ax.set_ylabel("Mean land-surface temperature (°C)")
-    ax.set_title(f"Green cover vs surface heat: {slope * 10:+.1f} °C per 10 % green (R² = {r2:.2f})")
+    ax.set_title(f"Tree cover vs surface heat: {slope * 10:+.1f} °C per 10 % tree cover (R² = {r2:.2f})")
     fig.tight_layout()
-    fig.savefig(out / "05_green_vs_heat.png")
+    fig.savefig(out / "05_green_vs_heat.png", bbox_inches="tight")
     plt.close(fig)
     Path("results/green_vs_heat_fit.txt").write_text(
         f"slope_c_per_percent_green={slope:.4f}\nintercept_c={intercept:.2f}\nr2={r2:.3f}\nn_districts={int(ok.sum())}\n")
@@ -84,7 +84,7 @@ def main() -> None:
     ax.set_title("How much hotter the whole city surface was")
     ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=1)
     fig.tight_layout()
-    fig.savefig(out / "06_lst_distribution.png")
+    fig.savefig(out / "06_lst_distribution.png", bbox_inches="tight")
     plt.close(fig)
     print("Charts written to figures/")
 
