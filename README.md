@@ -98,8 +98,8 @@ Python (rasterio, GeoPandas, NumPy, pandas, Matplotlib) · QGIS 3 · Landsat 8/9
 
 ## Author
 
-**<Your name>** · M.Sc. Remote Sensing and Geoinformatics, Karlsruhe Institute of Technology (KIT)
-[LinkedIn](https://linkedin.com/in/<your-profile>) · [GitHub](https://github.com/Harikariate)
+**Harikrishnan Kariate Suryan** · M.Sc. Remote Sensing and Geoinformatics, Karlsruhe Institute of Technology (KIT)
+[LinkedIn](https://www.linkedin.com/in/harikrishnan-kariate-suryan/) · [GitHub](https://github.com/Harikariate)
 
 Related work: *Urban Heat Island Analysis – Berlin* (Lab Rotation, KIT IPF) using crowd-sourced Netatmo air temperatures and Local Climate Zones.
 
