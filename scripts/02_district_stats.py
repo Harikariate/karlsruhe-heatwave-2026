@@ -18,7 +18,6 @@ import rasterio
 from rasterio.mask import mask
 from rasterio.warp import Resampling, reproject
 
-GREEN_NDVI = 0.4   # pixels above this count as green (trees, parks, lawns)
 
 
 def zonal(raster_path: Path, districts: gpd.GeoDataFrame) -> list[np.ndarray]:
@@ -50,6 +49,9 @@ def main() -> None:
     p.add_argument("--processed", default=Path("data/processed"), type=Path)
     p.add_argument("--heat", default="heatwave")
     p.add_argument("--ref", default="reference")
+    p.add_argument("--green-ndvi", type=float, default=0.7,
+                   help="NDVI above which a pixel counts as dense vegetation (trees). 0.7 because, during the\n"
+                        "heatwave, dry grass (NDVI 0.4-0.6) was as hot as built-up surfaces")
     args = p.parse_args()
 
     districts = gpd.read_file(args.districts)
@@ -65,7 +67,7 @@ def main() -> None:
             rows[name][f"lst_mean_{label}"] = np.mean(t) if t.size else np.nan
             rows[name][f"lst_p90_{label}"] = np.percentile(t, 90) if t.size else np.nan
             rows[name][f"ndvi_mean_{label}"] = np.mean(v) if v.size else np.nan
-            rows[name][f"green_share_{label}"] = np.mean(v > GREEN_NDVI) if v.size else np.nan
+            rows[name][f"green_share_{label}"] = np.mean(v > args.green_ndvi) if v.size else np.nan
             rows[name][f"clear_pixels_{label}"] = t.size
 
     stats = pd.DataFrame.from_dict(rows, orient="index").rename_axis("district").reset_index()
