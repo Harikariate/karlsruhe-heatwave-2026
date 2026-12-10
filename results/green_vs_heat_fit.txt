@@ -1,0 +1,4 @@
+slope_c_per_percent_green=-0.1140
+intercept_c=47.53
+r2=0.619
+n_districts=27
